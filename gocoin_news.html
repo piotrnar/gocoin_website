@@ -4,6 +4,32 @@
 </head>
 <body>
 <h1>Latest News</h1>
+<h2>4th December 2026</h2>
+<b>Gocoin 1.12.0 has been released.</b><br>
+<br>
+This is the first Gocoin release developed with the help of AI.<br>
+Also the license has been changed to <b>MIT</b> - Gocoin can now be used, modified and distributed
+also commercially (the third-party packages keep their own licenses).<br>
+<br>
+Main changes:
+<ul>
+<li>Fixes for several consensus issues (BIP68 sequence locks, taproot hashtypes, tx output value
+overflow and a few script opcodes) - reported by Bitcoin Red Team and
+<a href="https://github.com/brunoerg" target="_blank">@brunoerg</a></li>
+<li>Fixes for a number of remote DoS attack vectors (crafted p2p messages could crash the node)</li>
+<li>Lower memory usage and much faster UTXO rebuild (parallel processing and memory defragmentation)</li>
+<li>More robust block download - fixes for the node getting stuck behind the chain tip</li>
+<li>New look of the WebUI, with a virtual Console (TextUI) and a rewritten Help page;
+a slow or dead browser connection can no longer hang the node</li>
+<li>Wallet: support for BIP39 password, transactions made with version 2, lower default fee,
+better wiping of secrets from memory, plus a few bug fixes</li>
+</ul>
+The release binaries are now built for any x86-64 CPU.<br>
+See <a href="https://github.com/piotrnar/gocoin/blob/master/changelog.txt" target="_blank">changelog.txt</a>
+for the full list of changes.<br>
+<br>
+<a href="https://github.com/piotrnar/gocoin/releases/tag/1.12.0" target="_blank">Link to the release</a>
+
 <h2>8th August 2026</h2>
 There have been some important changes in Gocoin source code - they are already committed to the master
 branch in Gocoin's github repo.<br>
