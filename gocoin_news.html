@@ -4,6 +4,22 @@
 </head>
 <body>
 <h1>Latest News</h1>
+<h2>11th December 2026</h2>
+<b>Gocoin wallet and the Ledger nonce issue</b><br>
+<br>
+You may have seen reports that some Ledger wallets can expose private keys because of how they
+generate Schnorr signature nonces.<br>
+<br>
+Gocoin wallet users are not affected. Taproot signing in Gocoin follows BIP-340 exactly:
+<ul>
+<li>The nonce is derived from your private key, the transaction hash and extra random data,
+all hashed together the way BIP-340 specifies.</li>
+<li>The random data is only an extra input. Even a weak or broken RNG cannot reveal your key
+or produce a repeated nonce.</li>
+<li>The implementation reproduces the official BIP-340 test vectors byte for byte.</li>
+</ul>
+No action is needed. Your taproot coins in the Gocoin wallet are safe.<br>
+
 <h2>4th December 2026</h2>
 <b>Gocoin 1.12.0 has been released.</b><br>
 <br>
