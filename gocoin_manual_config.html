@@ -320,17 +320,15 @@ The node must be restarted to apply a new value.<br>
 <td class="cfg_info"> How many (recently used) blocks shall be kept in RAM.</td>
 </tr>
 <tr class="even">
-<td class="cfg_name"> Memory.CacheOnDisk</td>
-<td class="cfg_type"> bool</td>
-<td> true</td>
-<td class="cfg_info"> During chain sync, store bigger blocks on disk (in datadir's "tmpblk/") instead of holding them in RAM.<br>
-Makes block chain sync process a bit slower, but saves RAM instead.</td>
-</tr>
-<tr class="even">
 <td class="cfg_name"> Memory.SyncCacheSize</td>
 <td class="cfg_type"> uint</td>
-<td> 500</td>
-<td class="cfg_info"> Set the size of a cached blocks buffer, used during chain sync.</td>
+<td> 1000</td>
+<td class="cfg_info"> During chain sync, download blocks ahead and keep up to this many MB of them in RAM (minimum 100).<br>
+The cache uses slightly more memory than the configured size.<br>
+<hr width="100" align="left">
+Before Gocoin 1.12.1 the default was 500, but the cache was on disk and a few times bigger than this value.<br>
+If your config file still has the old default, change it to 1000.<br>
+The old <code>CacheOnDisk</code> value is not used anymore.</td>
 </tr>
 <tr class="even">
 <td class="cfg_name"> Memory.MaxDataFileMB</td>
