@@ -26,6 +26,9 @@ Alternativelly, you can turn off the GC treshold (by setting it to <b>-1</b>) an
 the maximum memory usage via <code>Memory.MemoryLimitMB</code>.<br>
 Use this method if you want to allocate a fixed amount of RAM for your running node
 (it will use all the memory given).<br>
+For example systems with <b>32GB</b> of RAM can have <code>MemoryLimitMB</code> set to <b>28000</b>,
+while for <b>64GB</b> you can set it to <b>58000</b>.<br>
+<b>Make sure your client is not using all available RAM</b>, or the performance will drop instead of improving.<br>
 <br>
 There is no need to restart the node to apply new values.<br>
 <br>
@@ -37,10 +40,6 @@ While syncing the chain, the node downloads blocks ahead and keeps them in a cac
 so that building of the UTXO database does not have to wait for the network.<br>
 The default config should work well even with a 1Gbit internet connection.
 With a slow connection there is not much to tweak, as the download speed is your bottleneck then.<br>
-<br>
-<i>Note: This applies to Gocoin 1.12.1 and newer. If your <a href="gocoin_manual_config.html">config file</a>
-was created by an older version, make sure to change <code>Memory.SyncCacheSize</code> from <b>500</b>
-(the old default) to <b>1000</b>. The <code>Memory.CacheOnDisk</code> value is not used anymore.</i><br>
 
 <h3>Check if the node waits for blocks</h3>
 During the sync, look for <code>Emp:CNT/TIME</code> and <code>Stuck:CNT/TIME</code> in the node's TextUI.
@@ -60,16 +59,12 @@ Ideally, the times should hardly increase past block 200000. If that is the case
 The default config is tuned to minimize RAM consumption.
 If you have memory to spare and your download bandwidth is not fully used,
 you can lower the cost of the <a href="#gc">garbage collector</a>.<br>
-In order to do that, set <code>Memory.GCPercTrshold</code> to <b>-1</b> and then set <code>Memory.MemoryLimitMB</code> to match available RAM of your
-OS.<br>
-For example systems with <b>32GB</b> of RAM can have <code>MemoryLimitMB</code> set to <b>28000</b>,
-while for <b>64GB</b> you can set it to <b>58000</b>.<br>
-<b>Make sure your client is not using all available RAM</b>, or the sync performance will drop instead of improving.<br>
 <br>
 <i>Note:<br>
 1. The cache is only used during chain sync, so its size does not matter once the chain is synchronized.<br>
 2. The node does not need restarting to apply new values of these parameters.<br>
-3. Restarting the node during chain sync discards the blocks from the cache - they will be downloaded again.</i><br>
+3. Restarting the node during chain sync discards the blocks from the cache - they will be downloaded again.<br>
+</i>
 <br>
 
 <a name="wallet"></a>
