@@ -43,8 +43,7 @@ was created by an older version, make sure to change <code>Memory.SyncCacheSize<
 (the old default) to <b>1000</b>. The <code>Memory.CacheOnDisk</code> value is not used anymore.</i><br>
 
 <h3>Check if the node waits for blocks</h3>
-During the sync, look for <code>Emp:CNT/TIME</code> and <code>Stuck:CNT/TIME</code> in the node's TextUI
-(or execute the command <code>ss</code>).
+During the sync, look for <code>Emp:CNT/TIME</code> and <code>Stuck:CNT/TIME</code> in the node's TextUI.
 They show how many times, and for how long in total, there was no block ready to process:<br>
 <ul>
 <li><code>Emp</code> - the cache was empty: your connection, or the peers, are too slow.</li>
