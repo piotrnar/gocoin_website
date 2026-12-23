@@ -49,39 +49,21 @@ They show how many times, and for how long in total, there was no block ready to
 <li><code>Emp</code> - the cache was empty: your connection, or the peers, are too slow.</li>
 <li><code>Stuck</code> - further blocks were in the cache, but the next one was missing: usually because of a single slow peer.</li>
 </ul>
-Ideally, the times should hardly increase past block 200000. If that is the case, do not bother with the two tweaks below.<br>
+Ideally, the times should hardly increase past block 200000. If that is the case, do not bother with any of the two tweaks below.<br>
 <ul>
 <li>If <code>Stuck</code> keeps increasing, try a bigger cache (<code>Memory.SyncCacheSize</code>).</li>
 <li>If <code>Emp</code> keeps increasing, although your connection is not fully used, try connecting to more peers
 (<code>Net.MaxOutCons</code>). Mind that more will not always mean faster, as handling peers also takes CPU time.</li>
 </ul>
 
-<h3>Use more memory</h3>
+<h3>Use more RAM</h3>
 The default config is tuned to minimize RAM consumption.
-If you have memory to spare, you can use it to lower the cost of the <a href="#gc">garbage collector</a>:<br>
-<br>
-<table border="1" cellpadding="5" cellspacing="0">
-<tr>
-    <td align="center" width="50%"><b>For system with 32GB of RAM</b></td>
-    <td align="center" width="50%"><b>For system with 64GB of RAM</b></td>
-</tr>
-<tr>
-<td><pre>    "Memory": {
-        "GCPercTrshold": -1,
-        "MemoryLimitMB": 28000,
-        "SyncCacheSize": 2000
-    }
-</pre></td>
-<td><pre>    "Memory": {
-        "GCPercTrshold": -1,
-        "MemoryLimitMB": 58000,
-        "SyncCacheSize": 4000
-    }
-</pre></td>
-</tr>
-</table>
-<br>
-Change only these values, leaving the others in the <code>Memory</code> section as they are.<br>
+If you have memory to spare and your download bandwidth is not fully used,
+you can lower the cost of the <a href="#gc">garbage collector</a>.<br>
+In order to do that, set <code>Memory.GCPercTrshold</code> to <b>-1</b> and then set <code>Memory.MemoryLimitMB</code> to match available RAM of your
+OS.<br>
+For example systems with <b>32GB</b> of RAM can have <code>MemoryLimitMB</code> set to <b>28000</b>,
+while for <b>64GB</b> you can set it to <b>58000</b>.<br>
 <b>Make sure your client is not using all available RAM</b>, or the sync performance will drop instead of improving.<br>
 <br>
 <i>Note:<br>
