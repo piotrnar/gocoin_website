@@ -4,6 +4,28 @@
 </head>
 <body>
 <h1>Latest News</h1>
+<h2>25th December 2026</h2>
+<b>Gocoin 1.12.1 has been released.</b><br>
+<br>
+Main changes:
+<ul>
+<li>Faster chain sync and UTXO rebuild - blocks are downloaded, verified and processed more in parallel</li>
+<li>Blocks downloaded ahead during chain sync are kept only in RAM, in a compact form, and no longer
+in the <i>tmpblk</i> folder on disk</li>
+<li>Lower memory usage of transactions, so more of them fit in the mempool</li>
+<li>Fixed a valid block being discarded as invalid after a peer sent its copy with altered witness data</li>
+<li>Fixed a crash when a block taken from the blocks cache turned out to be invalid, and fetching of
+blocks getting stuck after an invalid block was discarded</li>
+<li>Fixed locking of the database folder, which could let two instances run on the same folder
+(Linux/macOS)</li>
+</ul>
+<b>When upgrading:</b> if your config file has <i>Memory.SyncCacheSize</i> set to 500 (the old default),
+consider changing it to 1000 (the new one), as the value is no longer multiplied by 4.<br>
+See <a href="https://github.com/piotrnar/gocoin/blob/master/changelog.txt" target="_blank">changelog.txt</a>
+for the full list of changes.<br>
+<br>
+<a href="https://github.com/piotrnar/gocoin/releases/tag/1.12.1" target="_blank">Link to the release</a>
+
 <h2>4th December 2026</h2>
 <b>Gocoin 1.12.0 has been released.</b><br>
 <br>
