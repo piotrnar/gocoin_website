@@ -4,6 +4,29 @@
 </head>
 <body>
 <h1>Latest News</h1>
+<h2>27th December 2026</h2>
+<b>Gocoin 1.12.2 has been tagged</b> - this time without binaries.<br>
+The next version, 1.12.3, with some really nice improvements around the UTXO database, is already
+waiting, so there is not much point in installing this one. We are tagging it before making fundamental
+changes to the UTXO database, which is a critical part of the software.<br>
+<br>
+Main changes:
+<ul>
+<li>Fixed a remotely triggerable crash of the node, caused by specially crafted transactions</li>
+<li>Mempool: more accurate sorting of connected transactions (CPFP), stricter replacement (RBF)
+rules and much faster re-sorting of a big mempool</li>
+<li>Support for BIP339 (transactions announced and requested by wtxid)</li>
+<li>Fixed IPv4 addresses received from peers being ignored (since 1.12.0)</li>
+<li>Better privacy: peers can no longer find out what is in your mempool, including transactions
+that have not been broadcast yet</li>
+<li>WebUI refuses requests made by other websites on your behalf, and got a number of improvements</li>
+<li>UTXO database is loaded and saved several times faster, and is safer against power cuts</li>
+</ul>
+See <a href="https://github.com/piotrnar/gocoin/blob/master/changelog.txt" target="_blank">changelog.txt</a>
+for the full list of changes.<br>
+<br>
+<a href="https://github.com/piotrnar/gocoin/releases/tag/1.12.2" target="_blank">Link to the tag</a>
+
 <h2>25th December 2026</h2>
 <b>Gocoin 1.12.1 has been released.</b><br>
 <br>
