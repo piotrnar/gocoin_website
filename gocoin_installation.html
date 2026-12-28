@@ -22,36 +22,7 @@ See <a href="gocoin_manual_config.html">config file</a> values:
 <span class="cfg_name">Memory.MaxDataFileMB</span> and <span class="cfg_name">Memory.DataFilesKeep</span> (set this one to non-zero, e.g. 10)<br>
 <br>
 The host OS is not important, as it runs equally well on Windows, Linux or Mac.<br>
-To briefly assess a performance of a chosen platform, you can use the benchmark below (lower time = better performance).<br>
-<pre>
 
-	package main
-
-	import (
-		"fmt"
-		"math/rand"
-		"time"
-	)
-
-	const (
-		MAPSIZE = 8
-		RECNT   = int(20e6)
-	)
-
-	func main() {
-		tm := make(map[[MAPSIZE]byte]bool, RECNT)
-		var k [MAPSIZE]byte
-		fmt.Println("Plase wait...")
-		sta := time.Now()
-		for i := 0; i < RECNT; i++ {
-			rand.Read(k[:])
-			tm[k] = true
-		}
-		fmt.Printf("All %d records loaded in %s\n", RECNT, time.Since(sta).String())
-	}
-
-</pre>
-<br>
 <h2>Build from source</h2>
 
 You will need <b>git</b> and <b>go</b> commands installed in your system.<br>
@@ -70,7 +41,5 @@ The process is also described in the main <b>README.md</b> file of the github re
 <h2>Binaries</h2>
 The binaries (only tagged releases) for Windows, Linux and MacOS can be downloaded from
 <a target="_blank" href="https://github.com/piotrnar/gocoin/releases">github.com</a>.
-Older versions can be found at
-<a target="_blank" href="https://sourceforge.net/projects/gocoin/files/?source=directory">sourceforge.net</a>
 </body>
 </html>
