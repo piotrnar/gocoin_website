@@ -86,9 +86,10 @@ either from WebUI or by executing TextUI command <code>wallet on</code>.</i><br>
 <a name="libsecp256k1"></a>
 <h2>External secp256k1 speedups</h2>
 
-It is possible to use <a target="_blank" href="https://github.com/bitcoin/bitcoin/tree/master/src/secp256k1">libsecp256k1</a>
-(maintained by <a target="_blank" href="https://github.com/bitcoin/bitcoin/">Bitcoin Core</a> project)
+It is possible to use <a target="_blank" href="https://github.com/bitcoin-core/secp256k1">libsecp256k1</a>
+(maintained by <a target="_blank" href="https://github.com/bitcoin-core">Bitcoin Core</a> project)
 that is written in C and assembler.<br>
+The instructions below use its version <b>v0.8.0</b>, the same as in the released Gocoin binaries.<br>
 <i>Note: To check the performance difference, use test programs from <code>gocoin/lib/others/cgo/ec_bench/</code>
  (e.g. <code>go run gonative.go</code> vs <code>go run sipasec.go</code>).</i><br>
 <br>
@@ -115,8 +116,8 @@ In order to use <code>sipasec.go</code> speedup, build and install <b>secp256k1<
 On Debian based Linux system, simply execute the following commands:<br>
 
 <code>&nbsp;&nbsp;sudo apt-get install gcc automake autoconf libtool make git</code> <br>
-<code>&nbsp;&nbsp;git clone https://github.com/bitcoin/bitcoin.git</code> <br>
-<code>&nbsp;&nbsp;cd bitcoin/src/secp256k1/</code> <br>
+<code>&nbsp;&nbsp;git clone -b v0.8.0 https://github.com/bitcoin-core/secp256k1.git</code> <br>
+<code>&nbsp;&nbsp;cd secp256k1/</code> <br>
 <code>&nbsp;&nbsp;./autogen.sh</code> <br>
 <code>&nbsp;&nbsp;./configure</code> <br>
 <code>&nbsp;&nbsp;make</code> <br>
@@ -142,8 +143,8 @@ command from within the "MSYS2 MSYS" shell:
 
 3. Use "MSYS2 UCRT64" shell and execute:
  > cd ~
- > git clone https://github.com/bitcoin/bitcoin.git
- > cd bitcoin/src/secp256k1/
+ > git clone -b v0.8.0 https://github.com/bitcoin-core/secp256k1.git
+ > cd secp256k1/
  > ./autogen.sh
  > ./configure --enable-shared
  > make

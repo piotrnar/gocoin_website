@@ -4,6 +4,33 @@
 </head>
 <body>
 <h1>Latest News</h1>
+<h2>30th December 2026</h2>
+<b>Gocoin 1.12.3 has been released.</b><br>
+<br>
+Main changes:
+<ul>
+<li>The node needs a few gigabytes less memory, thanks to a new index and more compact records of the
+UTXO database (its format on disk has not changed) and more compact wallet balances</li>
+<li>Fixed several consensus issues, which could make the node follow a different chain than the rest of
+the network, or get stuck behind it</li>
+<li>Fixed a number of remote attacks, which could stall the node, crash it or use up its memory</li>
+<li>Fixed the authentication between gocoin nodes, which could be bypassed; with the new version of the
+protocol all the messages between authorized nodes are encrypted (both nodes need 1.12.3)</li>
+<li>A native version for Macs with Apple Silicon (<i>macos-arm64</i>)</li>
+<li>Anyone can now rebuild the release files and get exactly the same ones - thanks to Danny from
+<a href="https://walletscrutiny.com" target="_blank">WalletScrutiny.com</a></li>
+</ul>
+Because of the security fixes, upgrading is recommended to everyone.<br>
+<br>
+<b>Checking the files:</b> the hashes of all the archives are now in one file, <i>sha256sum.txt.asc</i>,
+published next to them and signed with both of my <a href="gocoin_links.html">PGP keys</a>
+(the old 2048 and the new 4096 bit one).<br>
+<br>
+See <a href="https://github.com/piotrnar/gocoin/blob/master/changelog.txt" target="_blank">changelog.txt</a>
+for the full list of changes.<br>
+<br>
+<a href="https://github.com/piotrnar/gocoin/releases/tag/1.12.3" target="_blank">Link to the release</a>
+
 <h2>27th December 2026</h2>
 <b>Gocoin 1.12.2 has been tagged</b> - this time without binaries.<br>
 The next version, 1.12.3, with some really nice improvements around the UTXO database, is already
