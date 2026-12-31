@@ -33,38 +33,13 @@ while for <b>64GB</b> you can set it to <b>58000</b>.<br>
 There is no need to restart the node to apply new values.<br>
 <br>
 
-<a name="cache"></a>
-<h2>Initial Blockchain Download (IBD)</h2>
-
-While syncing the chain, the node downloads blocks ahead and keeps them in a cache (in RAM),
-so that building of the UTXO database does not have to wait for the network.<br>
-The default config should work well even with a 1Gbit internet connection.
-With a slow connection there is not much to tweak, as the download speed is your bottleneck then.<br>
-
-<h3>Check if the node waits for blocks</h3>
-During the sync, look for <code>Emp:CNT/TIME</code> and <code>Stuck:CNT/TIME</code> in the node's TextUI.
-They show how many times, and for how long in total, there was no block ready to process:<br>
-<ul>
-<li><code>Emp</code> - the cache was empty: your connection, or the peers, are too slow.</li>
-<li><code>Stuck</code> - further blocks were in the cache, but the next one was missing: usually because of a single slow peer.</li>
-</ul>
-Ideally, the times should hardly increase past block 200000. If that is the case, do not bother with any of the two tweaks below.<br>
-<ul>
-<li>If <code>Stuck</code> keeps increasing, try a bigger cache (<code>Memory.SyncCacheSize</code>).</li>
-<li>If <code>Emp</code> keeps increasing, although your connection is not fully used, try connecting to more peers
-(<code>Net.MaxOutCons</code>). Mind that more will not always mean faster, as handling peers also takes CPU time.</li>
-</ul>
-
-<h3>Use more RAM</h3>
-The default config is tuned to minimize RAM consumption.
-If you have memory to spare and your download bandwidth is not fully used,
-you can lower the cost of the <a href="#gc">garbage collector</a>.<br>
+<a name="block-compr"></a>
+<h2>Disable BlockDB compression</h2>
+Edit the <a href="gocoin_manual_config.html">config file</a> and set the value of
+<code>Memory.CompressBlockDB</code> to <b>false</b>.<br>
+This may improve chain sync performance, as well as some tasks of a synchronized node.<br>
 <br>
-<i>Note:<br>
-1. The cache is only used during chain sync, so its size does not matter once the chain is synchronized.<br>
-2. The node does not need restarting to apply new values of these parameters.<br>
-3. Restarting the node during chain sync discards the blocks from the cache - they will be downloaded again.<br>
-</i>
+However, it will require more disk storage, as the compression saves about 15% of blocks data space.<br>
 <br>
 
 <a name="wallet"></a>
@@ -157,15 +132,6 @@ Just rename it to <b>libsecp256k1.dll</b> and copy to any folder in your PATH.<b
 
 </tr>
 </table>
-<br>
-
-<a name="block-compr"></a>
-<h2>Disable BlockDB compression</h2>
-Edit the <a href="gocoin_manual_config.html">config file</a> and set the value of
-<code>Memory.CompressBlockDB</code> to <b>false</b>.<br>
-This may improve chain sync performance, as well as some tasks of a synchronized node.<br>
-<br>
-However, it will require more disk storage, as the compression saves about 15% of blocks data space.<br>
 <br>
 
 <a name="utxo-compr"></a>
